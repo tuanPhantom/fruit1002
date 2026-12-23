@@ -1,0 +1,60 @@
+/* Poweramp EQ Converter: all page styles. */
+
+/* Design tokens: one dark palette is used in every theme. */
+:root {
+  color-scheme: dark;
+  --bg: #1a0f1f;    /* page background */
+  --up: #291a30;    /* raised surfaces: inputs, buttons, code */
+  --ink: #fff;      /* main text */
+  --soft: #cbbcd6;  /* secondary text */
+  --rose: #ff8fa3;  /* accent: curve, main button, warnings */
+  --dusk: #8f7aa8;  /* borders and the 0 dB line */
+  --line: #4a3656;  /* grid and table lines */
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+/* Base */
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
+main { max-width: 1240px; margin: auto; padding: 28px 16px 56px; }
+h1, h2 { margin: 0; font-family: "Inter Tight", Inter, sans-serif; font-weight: 300; line-height: 1.08; }
+h1 { font-size: clamp(32px, 6vw, 50px); overflow-wrap: anywhere; }
+h2 { font-size: 28px; margin: 44px 0 14px; }
+p { max-width: 70ch; margin: 8px 0; color: var(--soft); }
+
+/* Header: the title takes the free space, the language button keeps its size */
+header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+#lang { flex: none; }
+
+/* Controls */
+button, select, input, textarea { font: inherit; color: inherit; background: var(--up); border: 1px solid var(--dusk); border-radius: 8px; min-height: 44px; padding: 8px 14px; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.main { background: var(--rose); border-color: var(--rose); color: var(--bg); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); max-width: 100%; }
+label input[type=file] { max-width: 100%; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.check input { width: 22px; height: 22px; min-height: 0; accent-color: var(--rose); }
+
+/* Chart, key figures, warnings */
+#chart { display: block; width: 100%; height: clamp(260px, 46vh, 440px); margin: 14px 0 4px; }
+#stats { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 12px 0; color: var(--soft); }
+#stats b { display: block; color: var(--ink); font: 300 30px/1.1 "Inter Tight", sans-serif; }
+#warn { margin: 12px 0; padding: 0 0 0 20px; color: var(--soft); }
+#warn .bad { color: var(--rose); font-weight: 600; }
+
+/* Input area; .on is set while a file is dragged over the page */
+#drop { border: 2px dashed var(--dusk); border-radius: 12px; padding: 16px; margin-top: 20px; }
+#drop.on { border-color: var(--rose); }
+#src { width: 100%; height: 150px; margin-top: 12px; font: 13px/1.45 var(--mono); }
+
+/* Output text and band table */
+#out { overflow-x: auto; background: var(--up); border-radius: 8px; padding: 14px; font: 13px/1.5 var(--mono); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--soft); font-weight: 400; }
+@media (max-width: 600px) { table { font-size: 13px; } }

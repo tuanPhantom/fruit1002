@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  Poweramp EQ Converter: page structure only.
+  Styles are in styles.css. Behaviour is in i18n.js, eq.js, chart.js and app.js.
+  Elements with data-i18n get their text from i18n.js; the Vietnamese text here is the default.
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chuyển EQ Poweramp</title>
+  <meta name="claude:search" content="Công cụ chuyển preset EQ xuất từ Poweramp (JSON) thành preset parametric dạng Equalizer APO/AutoEq để dán vào EQ parametric trong foobar2000. Người dùng thả preset vào, xem đường EQ trái phải, mức đỉnh và cảnh báo, rồi chép hoặc lưu file txt. Giao diện tiếng Việt và tiếng Anh, nền tím đen, biểu đồ lớn.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <!-- Header: preset name and language switch -->
+  <header>
+    <h1 id="name">Chuyển EQ Poweramp</h1>
+    <button id="lang" type="button" lang="en">English</button>
+  </header>
+
+  <!-- Response chart, key figures and warnings (all filled by app.js) -->
+  <svg id="chart" role="img" data-i18n-label="chartLabel" aria-label="Đường đáp ứng EQ"></svg>
+  <div id="stats"></div>
+  <ul id="warn" aria-live="polite"></ul>
+
+  <!-- Input: choose a file, drop a file, or paste JSON -->
+  <section id="drop">
+    <div class="row">
+      <label for="file"><span data-i18n="fileLabel">Preset xuất từ Poweramp</span><input id="file" type="file"></label>
+      <label id="pickbox" for="pick" hidden><span data-i18n="pickLabel">Preset trong file</span><select id="pick"></select></label>
+    </div>
+    <textarea id="src" spellcheck="false" data-i18n-label="jsonLabel" aria-label="Nội dung JSON của preset">[{"name":"Demo","preamp":-6,"parametric":true,"bands":[
+{"type":0,"channels":0,"frequency":90,"q":0.8,"gain":0},
+{"type":1,"channels":0,"frequency":10000,"q":0.6,"gain":0},
+{"type":4,"channels":0,"frequency":105,"q":0.7,"gain":5},
+{"type":3,"channels":0,"frequency":250,"q":0.9,"gain":-3},
+{"type":3,"channels":0,"frequency":3000,"q":1.5,"gain":-2.5},
+{"type":5,"channels":0,"frequency":9000,"q":0.7,"gain":3}]}]</textarea>
+    <p data-i18n="inputHelp">Nội dung ban đầu là preset mẫu. Thả file của bạn vào đây, chọn file, hoặc dán JSON vào ô trên. Mọi tính toán chạy trong trình duyệt.</p>
+  </section>
+
+  <!-- Output: options, copy and save -->
+  <h2 data-i18n="outputTitle">Đưa vào foobar2000</h2>
+  <div class="row">
+    <label for="cut"><span data-i18n="cutLabel">Giảm thêm (dB)</span><input id="cut" type="number" min="0" max="30" step="0.1" value="0"></label>
+    <label class="check" for="tone"><input id="tone" type="checkbox" checked><span data-i18n="toneLabel">Gồm Bass/Treble</span></label>
+    <button class="main" id="copy" type="button" data-i18n="copyButton">Chép EQ</button>
+    <button id="save" type="button" data-i18n="saveButton">Lưu file .txt</button>
+  </div>
+  <p data-i18n="outputHelp">Dán bằng Ctrl+V vào Parametric EQ Panel trong foobar2000. Preset chứa tần số, gain và Q, không gắn với sample rate nào.</p>
+  <pre id="out"></pre>
+  <p id="msg" role="status"></p>
+
+  <!-- Every band that was read from the preset -->
+  <h2 data-i18n="bandsTitle">Các band đọc được</h2>
+  <table>
+    <thead><tr><th data-i18n="colType">Loại</th><th data-i18n="colChannel">Kênh</th><th>Hz</th><th>dB</th><th>Q</th></tr></thead>
+    <tbody id="bands"></tbody>
+  </table>
+</main>
+
+<!-- Classic scripts, so the page also works when opened from disk. Order matters. -->
+<script src="i18n.js"></script>
+<script src="eq.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
