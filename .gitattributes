@@ -1,1 +1,161 @@
+# =============================================================================
+# Root .gitattributes
+# 1. Line endings: LF in the repo and in every working tree, on every OS, so Bun
+#    scripts, hooks, generated code and snapshot tests are byte-identical.
+#    Only Windows batch files get CRLF. (Set core.autocrlf=false; this file decides.)
+# 2. Diffs: language-aware hunk headers for C#, TypeScript, Markdown, etc.
+# 3. GitHub: lockfiles and generated code are collapsed in PR diffs and left out
+#    of language stats.
+# 4. Git LFS: binary and large files (images, fonts, documents, media, archives,
+#    databases). Requires `git lfs install` once per machine.
+# Later rules win over earlier ones. Gitattributes has no {a,b} brace patterns:
+# every extension is its own line.
+
+# --- 1. Default: normalize all text to LF -----------------------------------
+*                 text=auto eol=lf
+# --- Source code (explicit text + diff drivers) ------------------------------
+*.cs              text eol=lf diff=csharp
+*.csx             text eol=lf diff=csharp
+*.razor           text eol=lf diff=html
+*.cshtml          text eol=lf diff=html
+*.csproj          text eol=lf
+*.props           text eol=lf
+*.targets         text eol=lf
+*.slnx            text eol=lf
+*.sln             text eol=crlf
+*.ts              text eol=lf
+*.tsx             text eol=lf
+*.mts             text eol=lf
+*.cts             text eol=lf
+*.js              text eol=lf
+*.jsx             text eol=lf
+*.mjs             text eol=lf
+*.cjs             text eol=lf
+*.proto           text eol=lf
+*.css             text eol=lf diff=css
+*.scss            text eol=lf diff=css
+*.html            text eol=lf diff=html
+*.sql             text eol=lf
+*.py              text eol=lf diff=python
+*.sh              text eol=lf
+*.ps1             text eol=lf
+*.psm1            text eol=lf
+*.psd1            text eol=lf
+# Windows batch files must stay CRLF or cmd.exe misreads labels and line continuations
+*.cmd             text eol=crlf
+*.bat             text eol=crlf
+# Vendored plugins stay byte-identical to upstream, which ships its .cmd launchers with LF (CR-0024)
+.claude/marketplace/plugins/**/*.cmd  text eol=lf
+# --- Data, config and docs ---------------------------------------------------
+*.json            text eol=lf
+*.jsonc           text eol=lf
+*.json5           text eol=lf
+*.yaml            text eol=lf
+*.yml             text eol=lf
+*.toml            text eol=lf
+*.xml             text eol=lf
+*.config          text eol=lf
+.editorconfig     text eol=lf
+*.env.example     text eol=lf
+*.md              text eol=lf diff=markdown
+*.mdx             text eol=lf diff=markdown
+*.txt             text eol=lf
+*.csv             text eol=lf
+*.svg             text eol=lf
+.gitattributes    text eol=lf
+.gitignore        text eol=lf
+# --- 3. GitHub: lockfiles and generated code ---------------------------------
+# Collapsed in pull request diffs and excluded from language statistics.
+bun.lock                          text eol=lf linguist-generated=true
+buf.lock                          text eol=lf linguist-generated=true
+packages.lock.json                text eol=lf linguist-generated=true
+**/Migrations/*.Designer.cs       linguist-generated=true
+**/Migrations/*ModelSnapshot.cs   linguist-generated=true
+# Generated contract code (normally gitignored; marked in case it is ever committed)
+contracts/packages/ts/src/gen/**  linguist-generated=true
+# Docs are not code
+docs/**                           linguist-documentation=true
+# Reference copy of the SR Novel Studio 2.3.0 skill: versioned, but not part of this codebase's stats
+sample/**                         linguist-vendored=true
+# Verify / snapshot tests compare bytes: keep them exactly as written
+*.verified.txt    text eol=lf
+*.verified.json   text eol=lf
+*.verified.xml    text eol=lf
+# --- 4. Git LFS: binary and large files --------------------------------------
+# Images (SVG stays text above)
+*.png             filter=lfs diff=lfs merge=lfs -text
+*.jpg             filter=lfs diff=lfs merge=lfs -text
+*.jpeg            filter=lfs diff=lfs merge=lfs -text
+*.gif             filter=lfs diff=lfs merge=lfs -text
+*.webp            filter=lfs diff=lfs merge=lfs -text
+*.avif            filter=lfs diff=lfs merge=lfs -text
+*.bmp             filter=lfs diff=lfs merge=lfs -text
+*.tif             filter=lfs diff=lfs merge=lfs -text
+*.tiff            filter=lfs diff=lfs merge=lfs -text
+*.ico             filter=lfs diff=lfs merge=lfs -text
+*.icns            filter=lfs diff=lfs merge=lfs -text
+*.psd             filter=lfs diff=lfs merge=lfs -text
+*.fig             filter=lfs diff=lfs merge=lfs -text
+*.sketch          filter=lfs diff=lfs merge=lfs -text
+# Fonts
+*.woff            filter=lfs diff=lfs merge=lfs -text
+*.woff2           filter=lfs diff=lfs merge=lfs -text
+*.ttf             filter=lfs diff=lfs merge=lfs -text
+*.otf             filter=lfs diff=lfs merge=lfs -text
+*.eot             filter=lfs diff=lfs merge=lfs -text
+# Documents (Word exports, PDFs and Office fixtures used by Export golden tests)
+*.docx            filter=lfs diff=lfs merge=lfs -text
+*.doc             filter=lfs diff=lfs merge=lfs -text
+*.xlsx            filter=lfs diff=lfs merge=lfs -text
+*.xls             filter=lfs diff=lfs merge=lfs -text
+*.pptx            filter=lfs diff=lfs merge=lfs -text
+*.ppt             filter=lfs diff=lfs merge=lfs -text
+*.odt             filter=lfs diff=lfs merge=lfs -text
+*.pdf             filter=lfs diff=lfs merge=lfs -text
+*.epub            filter=lfs diff=lfs merge=lfs -text
+# Audio and video (demo recordings, GIFs from Playwright/Claude in Chrome)
+*.mp3             filter=lfs diff=lfs merge=lfs -text
+*.wav             filter=lfs diff=lfs merge=lfs -text
+*.ogg             filter=lfs diff=lfs merge=lfs -text
+*.flac            filter=lfs diff=lfs merge=lfs -text
+*.m4a             filter=lfs diff=lfs merge=lfs -text
+*.mp4             filter=lfs diff=lfs merge=lfs -text
+*.mov             filter=lfs diff=lfs merge=lfs -text
+*.webm            filter=lfs diff=lfs merge=lfs -text
+*.mkv             filter=lfs diff=lfs merge=lfs -text
+*.avi             filter=lfs diff=lfs merge=lfs -text
+# Archives
+*.zip             filter=lfs diff=lfs merge=lfs -text
+*.7z              filter=lfs diff=lfs merge=lfs -text
+*.rar             filter=lfs diff=lfs merge=lfs -text
+*.tar             filter=lfs diff=lfs merge=lfs -text
+*.gz              filter=lfs diff=lfs merge=lfs -text
+*.tgz             filter=lfs diff=lfs merge=lfs -text
+*.bz2             filter=lfs diff=lfs merge=lfs -text
+*.xz              filter=lfs diff=lfs merge=lfs -text
+*.zst             filter=lfs diff=lfs merge=lfs -text
+# Databases and data dumps (test fixtures, seed data)
+*.db              filter=lfs diff=lfs merge=lfs -text
+*.sqlite          filter=lfs diff=lfs merge=lfs -text
+*.sqlite3         filter=lfs diff=lfs merge=lfs -text
+*.dump            filter=lfs diff=lfs merge=lfs -text
+*.parquet         filter=lfs diff=lfs merge=lfs -text
+# Large test fixtures that are text but too big to diff usefully
+# (e.g. full SR Novel Studio 2.3.0 JSON backups used by the rebuild/golden tests).
+# Put them under a fixtures/large/ folder; small fixtures stay plain text.
+**/fixtures/large/**  filter=lfs diff=lfs merge=lfs -text
+# Vendored bundles inside third-party plugins (e.g. archify ships a 9.5 MB
+# typescript.cjs). Text, but too large for plain Git; the harness gate fails on
+# any staged file over 5 MB that is not an LFS pointer. Skills live only in
+# plugins under .claude/marketplace (CR-0001).
+.claude/marketplace/plugins/**/vendor/*.cjs  filter=lfs diff=lfs merge=lfs -text
+# Compiled binaries should never be committed (.gitignore blocks bin/ and obj/);
+# if one is ever needed (a vendored tool), it goes to LFS, not into Git history.
+*.dll             filter=lfs diff=lfs merge=lfs -text
+*.exe             filter=lfs diff=lfs merge=lfs -text
+*.pdb             filter=lfs diff=lfs merge=lfs -text
+*.so              filter=lfs diff=lfs merge=lfs -text
+*.dylib           filter=lfs diff=lfs merge=lfs -text
+*.wasm            filter=lfs diff=lfs merge=lfs -text
+*.nupkg           filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
