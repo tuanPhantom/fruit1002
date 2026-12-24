@@ -4,6 +4,9 @@ A small web page that converts an EQ preset exported from Poweramp (JSON) into t
 
 Because the EQ then runs inside foobar2000, it also applies when the output is WASAPI exclusive.
 
+<img width="1916" height="922" alt="image" src="./images/1.png" />
+<img width="1912" height="917" alt="image" src="./images/2.png" />
+
 ## Features
 
 - Reads parametric and graphic Poweramp presets, including files with several presets
