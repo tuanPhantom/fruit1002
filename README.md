@@ -1,6 +1,6 @@
 # Poweramp EQ Converter (fruit1002)
 
-A small web page that converts an EQ preset exported from Poweramp (JSON) into the Equalizer APO / AutoEq parametric text format. The result can be pasted into Parametric EQ Panel (`foo_peq_panel`) for foobar2000.
+A small web page that converts an EQ preset exported from Poweramp (JSON) into the Equalizer APO / AutoEq parametric text format. The result can be pasted into [Parametric EQ Panel](https://hydrogenaudio.org/index.php/topic,130224.0.html) (`foo_peq_panel`) for foobar2000.
 
 Because the EQ then runs inside foobar2000, it also applies when the output is WASAPI exclusive.
 
